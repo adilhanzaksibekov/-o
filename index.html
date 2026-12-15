@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17162f">
+  <title>Weatherly — Погода</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🙂</text></svg>">
+  <link rel="preconnect" href="https://api.open-meteo.com">
+  <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span> WEATHERLY</div>
+      <div class="top-actions">
+        <span id="api-status" class="status"><i></i> Подключение…</span>
+        <button class="icon-btn" id="refresh-btn" title="Обновить погоду" aria-label="Обновить погоду">↻</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Основная навигация">
+      <button class="tab active" data-view="home">Главная</button>
+      <button class="tab" data-view="details">Подробно</button>
+      <button class="tab" data-view="cities">Города</button>
+    </nav>
+
+    <section id="home-view" class="view active">
+      <div class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow" id="home-date">ПОГОДА СЕГОДНЯ</p>
+          <h1 id="home-city">Бишкек</h1>
+          <div class="temperature"><span id="home-temp">--</span><sup>°C</sup></div>
+          <p class="condition" id="home-condition">Загрузка погоды…</p>
+          <p class="feels">Ощущается как <strong id="home-feels">--°</strong></p>
+          <div class="hero-actions">
+            <button class="action-btn" id="location-btn" type="button">◎ Моё местоположение</button>
+            <button class="action-btn secondary" id="favorite-current-btn" type="button" aria-pressed="false">☆ В избранное</button>
+          </div>
+        </div>
+        <div class="weather-art" id="weather-art" aria-hidden="true">
+          <div class="moon"></div><div class="star s1">✦</div><div class="star s2">✧</div>
+          <div class="pine pine-back">♠</div><div class="pine pine-front">♠</div>
+          <div class="snowman"><div class="hat"></div><div class="head">• •<b>⌄</b></div><div class="body">●<br>●</div></div>
+          <div class="little-house"><div class="roof"></div><div class="house-body"><span>▥</span><span>▥</span><span>✦</span></div></div>
+          <div class="snow-ground"></div>
+        </div>
+        <div class="hero-footer"><span id="home-location">Бишкек, Кыргызстан</span><span id="home-updated">Актуальный прогноз</span></div>
+      </div>
+
+      <section class="outfit-card card" aria-live="polite">
+        <div class="outfit-icon" id="outfit-icon">🧥</div>
+        <div><p class="eyebrow">ЧТО НАДЕТЬ СЕГОДНЯ</p><h2 id="outfit-title">Подбираем рекомендации по одежде…</h2><p id="outfit-text">Подскажем, что надеть, учитывая температуру, ветер и осадки.</p></div>
+      </section>
+      <div class="section-heading"><div><p class="eyebrow">БЛИЖАЙШИЕ ЧАСЫ</p><h2>Почасовой прогноз</h2></div><button class="text-btn" data-jump="details">Подробнее ↗</button></div>
+      <div class="hourly-list card" id="hourly-list"><div class="loading">Загружаем почасовой прогноз…</div></div>
+      <div class="section-heading"><div><p class="eyebrow">БЛИЖАЙШИЕ ДНИ</p><h2>Прогноз на 7 дней</h2></div></div>
+      <div class="daily-list card" id="daily-list"><div class="loading">Загружаем прогноз на 7 дней…</div></div>
+    </section>
+
+    <section id="details-view" class="view">
+      <div class="detail-heading">
+        <p class="eyebrow">ОБЗОР ПОГОДЫ</p>
+        <h1 id="detail-city">Бишкек</h1>
+        <p id="detail-summary">--°C | Загрузка…</p>
+      </div>
+      <div class="metric-grid">
+        <article class="metric-card wide"><div class="metric-label">☁ КАЧЕСТВО ВОЗДУХА</div><div class="metric-value" id="aqi-value">--</div><p id="aqi-text">Индекс качества воздуха</p><div class="meter"><span id="aqi-meter"></span></div></article>
+        <article class="metric-card"><div class="metric-label">☀ УФ-ИНДЕКС</div><div class="metric-value" id="uv-value">--</div><p id="uv-text">УФ-индекс</p></article>
+        <article class="metric-card"><div class="metric-label">🌅 ВОСХОД</div><div class="metric-value small" id="sunrise-value">--</div><p id="sunset-value">Закат --</p></article>
+        <article class="metric-card"><div class="metric-label">♧ ВЕТЕР</div><div class="metric-value" id="wind-value">--</div><p id="wind-text">Скорость ветра</p></article>
+        <article class="metric-card"><div class="metric-label">💧 ОСАДКИ</div><div class="metric-value" id="rain-value">--</div><p>Осадки за сегодня</p></article>
+        <article class="metric-card"><div class="metric-label">🌡 ОЩУЩАЕТСЯ КАК</div><div class="metric-value" id="feels-value">--</div><p>Ощущаемая температура</p></article>
+        <article class="metric-card"><div class="metric-label">≋ ВЛАЖНОСТЬ</div><div class="metric-value" id="humidity-value">--</div><p>Относительная влажность</p></article>
+      </div>
+      <p class="source-note">Данные о погоде предоставлены Open-Meteo. Данные о качестве воздуха — Open-Meteo Air Quality API.</p>
+    </section>
+
+    <section id="cities-view" class="view">
+      <div class="cities-heading"><p class="eyebrow">ПОИСК ГОРОДА</p><h1>Выберите город</h1><p>Найдите город или аэропорт, чтобы посмотреть актуальный прогноз погоды.</p></div>
+      <form class="search-form" id="search-form">
+        <span>⌕</span><input id="city-search" type="search" placeholder="Поиск города или аэропорта" autocomplete="off" aria-label="Поиск города">
+        <button type="submit">Найти</button>
+      </form>
+      <div id="search-message" class="search-message" aria-live="polite"></div>
+      <div class="section-heading compact-heading"><div><p class="eyebrow">СОХРАНЕНО</p><h2>Избранные города</h2></div></div>
+      <div id="favorites-list" class="city-list favorites-list"><p class="empty-favorites">Здесь будут отображаться сохранённые города.</p></div>
+      <div id="city-results" class="city-list">
+        <button class="city-card" data-city="Бишкек"><span><strong>Бишкек</strong><small>Кыргызстан</small></span><b>↗</b></button>
+        <button class="city-card" data-city="Колорадо"><span><strong>Колорадо</strong><small>США</small></span><b>↗</b></button>
+        <button class="city-card" data-city="Сидней"><span><strong>Сидней</strong><small>Австралия</small></span><b>↗</b></button>
+        <button class="city-card" data-city="Токио"><span><strong>Токио</strong><small>Япония</small></span><b>↗</b></button>
+      </div>
+    </section>
+
+    <footer><span>WEATHERLY</span><span>Погода всегда под рукой ✦</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
